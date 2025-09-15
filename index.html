@@ -1,510 +1,552 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RIHDAM</title>
-  <link rel="icon" type="image/x-icon" href="Real RD.png">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIHDAM</title>
+    <link rel="icon" type="image/x-icon" href="Logo.png" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
 
-    body {
-      line-height: 1.6;
-    }
+      body {
+        line-height: 1.6;
+      }
 
-    /* Navbar */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 50px;
-      background: rgba(0, 0, 0, 0.3); /* transparent */
-      z-index: 1000;
-    }
-    nav .logo img {
-      height: 30px;
-    }
+      /* Navbar */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(0, 0, 0, 0.3); /* transparent */
+        z-index: 1000;
+      }
+      nav .logo img {
+        height: 45px;
+        width: 60px;
+      }
 
-   nav a {
-  color: #fff;
-  text-decoration: none;
-  margin: 0 15px;
-  font-weight: bold;
-  transition: color 0.3s ease, border-bottom 0.3s ease;
-}
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+        transition: color 0.3s ease, border-bottom 0.3s ease;
+      }
 
-nav a:hover {
-  color: #ff4c29; /* highlight color on hover */
-  border-bottom: 2px solid #ff4c29; /* underline effect */
-  padding-bottom: 2px; /* keeps underline neat */
-}
+      nav a:hover {
+        color: #ff4c29; /* highlight color on hover */
+        border-bottom: 2px solid #ff4c29; /* underline effect */
+        padding-bottom: 2px; /* keeps underline neat */
+      }
 
+      /* Hero Section */
+      .hero {
+        height: 450px;
+        background: url("photobg.png") no-repeat center center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #fff;
+        position: relative;
+      }
 
-    /* Hero Section */
-    .hero {
-      height: 450px;
-      background: url('photobg.png') no-repeat center center/cover;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #fff;
-      position: relative;
-    }
+      .hero h1 {
+        font-size: 3rem;
+        padding-top: 60px;
+      }
 
-    .hero h1 {
-      font-size: 3rem;
-      padding-top: 60px;
+      .hero p {
+        font-size: 1.2rem;
+        padding-bottom: 30px;
+        color: #ddd;
+      }
 
-    }
+      .hero button {
+        padding: 12px 25px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 25px;
+        background: #ff4c29;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
 
-    .hero p {
-      font-size: 1.2rem;
-      padding-bottom: 30px;
-      color: #ddd;
-    }
+      .hero button:hover {
+        background: #e03e20;
+      }
 
-    .hero button {
-      padding: 12px 25px;
-      font-size: 1rem;
-      border: none;
-      border-radius: 25px;
-      background: #ff4c29;
-      color: #fff;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+      /* Section Styling */
+      section {
+        padding: 80px 10px;
+        text-align: center;
+      }
 
-    .hero button:hover {
-      background: #e03e20;
-    }
+      section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
 
-    /* Section Styling */
-    section {
-      padding: 80px 10px;
-      text-align: center;
-    }
+      section p {
+        max-width: 800px;
+        margin: auto;
+        font-size: 1.1rem;
+        color: #555;
+      }
 
-    section h2 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-    }
+      /* About Section Layout */
+      .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        max-width: 1000px;
+        margin: auto;
+        flex-wrap: wrap; /* so it stacks on small screens */
+      }
 
-    section p {
-      max-width: 800px;
-      margin: auto;
-      font-size: 1.1rem;
-      color: #555;
-    }
+      .about-img img {
+        width: 300px;
+        max-width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+      }
 
-    /* About Section Layout */
-.about-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  max-width: 1000px;
-  margin: auto;
-  flex-wrap: wrap; /* so it stacks on small screens */
-}
+      .about-text {
+        flex: 1;
+        text-align: left; /* aligns text on the left side */
+      }
 
-.about-img img {
-  width: 300px;
-  max-width: 100%;
-  border-radius: 10px;
-  object-fit: cover;
-}
+      /* Services Grid */
+      .services-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
 
-.about-text {
-  flex: 1;
-  text-align: left; /* aligns text on the left side */
-}
+      .service-card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
 
-/* Services Grid */
-.services-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
-  margin-top: 40px;
-}
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
 
-.service-card {
-  background: #fff;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+      .service-card img {
+        width: 200px;
+        height: 250px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+      }
 
-.service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-}
+      .service-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #222;
+      }
 
-.service-card img {
-  width: 200px;
-  height: 250px;
-  margin-bottom: 15px;
-  border-radius: 5px;
-}
+      .service-card p {
+        color: #555;
+        font-size: 1rem;
+      }
 
-.service-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  color: #222;
-}
+      /* Testimonials Grid */
+      .testimonials-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
 
-.service-card p {
-  color: #555;
-  font-size: 1rem;
-}
+      .testimonial {
+        background: #f7f7f7;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: left;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
 
+      .testimonial:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
 
+      .testimonial p {
+        font-style: italic;
+        margin-bottom: 15px;
+        color: #444;
+      }
 
-   /* Testimonials Grid */
-.testimonials-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
-  margin-top: 40px;
-}
+      .testimonial strong {
+        display: block;
+        color: #111;
+        font-weight: bold;
+      }
 
-.testimonial {
-  background: #f7f7f7;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  text-align: left;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+      /* Booking Section */
+      .booking {
+        padding: 80px 20px;
+        background: #f8f9fa; /* Light gray background */
+        text-align: center;
+      }
 
-.testimonial:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-}
+      .booking h2 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        color: #333;
+      }
 
-.testimonial p {
-  font-style: italic;
-  margin-bottom: 15px;
-  color: #444;
-}
+      /* Form */
+      .booking form {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
 
-.testimonial strong {
-  display: block;
-  color: #111;
-  font-weight: bold;
-}
+      /* Inputs and textarea */
+      .booking input,
+      .booking textarea {
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+      }
 
-/* Booking Section */
-.booking {
-  padding: 80px 20px;
-  background: #f8f9fa; /* Light gray background */
-  text-align: center;
-}
+      .booking input:focus,
+      .booking textarea:focus {
+        border-color: #007bff; /* Blue highlight */
+        outline: none;
+      }
 
-.booking h2 {
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-  color: #333;
-}
+      /* Button */
+      .booking button {
+        background: #25d366; /* WhatsApp green */
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s;
+      }
 
-/* Form */
-.booking form {
-  max-width: 600px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-/* Inputs and textarea */
-.booking input,
-.booking textarea {
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 1rem;
-  width: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.3s ease;
-}
-
-.booking input:focus,
-.booking textarea:focus {
-  border-color: #007bff; /* Blue highlight */
-  outline: none;
-}
-
-/* Button */
-.booking button {
-  background: #25d366; /* WhatsApp green */
-  color: white;
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s;
-}
-
-.booking button:hover {
-  background: #20b954;
-  transform: scale(1.05);
-}
-/* =======================
+      .booking button:hover {
+        background: #20b954;
+        transform: scale(1.05);
+      }
+      /* =======================
    Responsive Design
 ======================= */
 
-/* Tablets (768px and below) */
-@media (max-width: 768px) {
-  nav {
-    padding: 15px 30px;
-  }
+      /* Tablets (768px and below) */
+      @media (max-width: 768px) {
+        nav {
+          padding: 15px 30px;
+        }
 
-  nav .logo img {
-    height: 25px;
-  }
+        nav .logo img {
+          height: 25px;
+        }
 
-  nav a {
-    margin: 0 10px;
-    font-size: 0.9rem;
-  }
+        nav a {
+          margin: 0 10px;
+          font-size: 0.9rem;
+        }
 
-  .hero h1 {
-    font-size: 2.2rem;
-  }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
 
-  .hero p {
-    font-size: 1rem;
-  }
+        .hero p {
+          font-size: 1rem;
+        }
 
-  .about-container {
-    flex-direction: column;
-    text-align: center;
-  }
+        .about-container {
+          flex-direction: column;
+          text-align: center;
+        }
 
-  .about-text {
-    text-align: center;
-  }
+        .about-text {
+          text-align: center;
+        }
 
-  .about-img img {
-    width: 220px;
-  }
+        .about-img img {
+          width: 220px;
+        }
 
-  .service-card img {
-    width: 100%;
-    height: auto;
-  }
-}
+        .service-card img {
+          width: 100%;
+          height: auto;
+        }
+      }
 
-/* Mobile (480px and below) */
-@media (max-width: 480px) {
-  nav {
-    flex-direction: column;
-    padding: 10px 20px;
-  }
+      /* Mobile (480px and below) */
+      @media (max-width: 480px) {
+        nav {
+          flex-direction: column;
+          padding: 10px 20px;
+        }
 
-  nav div {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+        nav div {
+          margin-top: 10px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
 
-  nav a {
-    margin: 5px 8px;
-    font-size: 0.85rem;
-  }
+        nav a {
+          margin: 5px 8px;
+          font-size: 0.85rem;
+        }
 
-  .hero {
-    height: 350px;
-    padding: 0 15px;
-  }
+        .hero {
+          height: 350px;
+          padding: 0 15px;
+        }
 
-  .hero h1 {
-    font-size: 1.8rem;
-  }
+        .hero h1 {
+          font-size: 1.8rem;
+        }
 
-  .hero p {
-    font-size: 0.95rem;
-  }
+        .hero p {
+          font-size: 0.95rem;
+        }
 
-  .hero button {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-  }
+        .hero button {
+          padding: 10px 20px;
+          font-size: 0.9rem;
+        }
 
-  .about-img img {
-    width: 180px;
-  }
+        .about-img img {
+          width: 180px;
+        }
 
-  section h2 {
-    font-size: 2rem;
-  }
+        section h2 {
+          font-size: 2rem;
+        }
 
-  section p {
-    font-size: 1rem;
-    padding: 0 10px;
-  }
+        section p {
+          font-size: 1rem;
+          padding: 0 10px;
+        }
 
-  .testimonial {
-    padding: 20px;
-  }
+        .testimonial {
+          padding: 20px;
+        }
 
-  .booking form {
-    width: 100%;
-    padding: 0 10px;
-  }
+        .booking form {
+          width: 100%;
+          padding: 0 10px;
+        }
 
-  .booking input,
-  .booking textarea {
-    font-size: 0.9rem;
-  }
+        .booking input,
+        .booking textarea {
+          font-size: 0.9rem;
+        }
 
-  .booking button {
-    font-size: 1rem;
-    padding: 12px;
-  }
-}
+        .booking button {
+          font-size: 1rem;
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <div class="logo">
+        <a href="#"><img src="Logo.png" alt="" /></a>
+      </div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#booking">Booking</a>
+      </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Capturing Moments, Creating Memories</h1>
+      <p>Your story through our lens</p>
+      <button onclick="scrollToBooking()">Book a Session</button>
+    </section>
 
-  </style>
-</head>
-<body>
+    <!-- About Section -->
+    <!-- About Section -->
+    <section id="about">
+      <h2>About Us</h2>
+      <div class="about-container">
+        <div class="about-img">
+          <img src="CEO.jpg" alt="CEO" />
+        </div>
+        <div class="about-text">
+          <p>
+            RihDam Studio is a modern creative hub specializing in photography,
+            visual storytelling, and media production. Built on passion,
+            artistry, and professionalism, the studio focuses on capturing
+            timeless moments with a unique blend of creativity and technical
+            excellence. At its core, RihDam Studio aims to transform ordinary
+            scenes into extraordinary visuals—whether it’s portraits, events,
+            lifestyle shoots, or branded content. With an eye for detail and a
+            commitment to quality, the studio doesn’t just take pictures; it
+            tells stories that resonate.
+          </p>
+        </div>
+      </div>
+    </section>
 
-  <!-- Navbar -->
-  <nav>
-    <div class="logo"><a href="#"><img src="Real RD.png" alt=""></a></div>
-    <div>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#booking">Booking</a>
-    </div>
-  </nav>
+    <!-- Services Section -->
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="services-container">
+        <div class="service-card">
+          <img src="Event1.jpg" alt="Portrait Icon" />
+          <h3>Portrait Photography</h3>
+          <p>
+            Individual, family, and professional headshots that capture
+            personality and style.
+          </p>
+        </div>
+        <div class="service-card">
+          <img src="Wedding.jpg" alt="Wedding Icon" />
+          <h3>Wedding Photography</h3>
+          <p>
+            Full coverage of your special day, from candid moments to elegant
+            portraits.
+          </p>
+        </div>
+        <div class="service-card">
+          <img src="Event3.jpg" alt="Event Icon" />
+          <h3>Event Photography</h3>
+          <p>
+            Birthdays, corporate events, concerts, and more, captured with
+            creativity and precision.
+          </p>
+        </div>
+        <div class="service-card">
+          <img src="Event2.jpg" alt="Creative Icon" />
+          <h3>Creative & Lifestyle Shoots</h3>
+          <p>
+            Fashion, product, and lifestyle photography designed to make your
+            vision stand out.
+          </p>
+        </div>
+        <div class="service-card">
+          <img src="PHOTO.jpg" alt="Editing Icon" />
+          <h3>Photo Editing & Retouching</h3>
+          <p>
+            Professional post-production that enhances colors and details while
+            keeping photos natural.
+          </p>
+        </div>
+      </div>
+    </section>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1>Capturing Moments, Creating Memories</h1>
-    <p>Your story through our lens</p>
-    <button onclick="scrollToBooking()">Book a Session</button>
-  </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+      <h2>What Clients Say</h2>
+      <div class="testimonials-container">
+        <div class="testimonial">
+          <p>
+            "An amazing experience! The professionalism, creativity, and
+            attention to detail were unmatched. Every shot captured the emotions
+            and moments beautifully. The pictures came out stunning, and I’ve
+            gotten so many compliments. If you’re looking for a photographer who
+            truly knows how to tell stories through the lens, I highly recommend
+            RihDam Studio"
+          </p>
+          <strong>- Bibi.</strong>
+        </div>
+        <div class="testimonial">
+          <p>
+            "Rihdam really knows how to take your ideas and make it come to
+            life. Literally a moodboard come alive , good conversation during
+            shoot and even better photos. 10 out of 10 fr! "
+          </p>
+          <strong>- Moferewaju </strong>
+        </div>
+        <div class="testimonial">
+          <p>
+            "I really love how you captured this shot,the details, the mood,
+            everything feels so real. You’ve got a great eye for angles and
+            timing. Honestly, if anyone needs clean, professional-looking
+            photos, I’d recommend you without hesitation. Keep up the good and
+            marvelous work ❣❣ "
+          </p>
+          <strong>-Jay</strong>
+        </div>
+        <div class="testimonial">
+          <p>
+            "Rihdam's photography isn't just about pictures – it's about
+            crafting alive memories. Their sessions are fun, easy, and the
+            results are breathtakingly creative. If you want someone who truly
+            captures moments, Rihdam's your go-to! "
+          </p>
+          <strong>- Bop Daddy</strong>
+        </div>
+      </div>
+    </section>
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+      <h2>Book a Session</h2>
+      <form onsubmit="sendWhatsApp(event)">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email Address" required />
+        <textarea
+          id="message"
+          placeholder="Tell us about your event..."
+          rows="5"
+          required
+        ></textarea>
+        <button type="submit">Submit via WhatsApp</button>
+      </form>
+    </section>
 
-  <!-- About Section -->
-<!-- About Section -->
-<section id="about">
-  <h2>About Us</h2>
-  <div class="about-container">
-    <div class="about-img">
-      <img src="IMG-20250103-WA0082.jpg" alt="CEO" />
-    </div>
-    <div class="about-text">
-      <p>At Rihdam, photography is more than just taking pictures—it’s about telling stories. We believe every moment is unique, and our mission is to capture those fleeting seconds in a way that lasts forever.<br><br>
-Founded by our CEO, Aka Damilola, we combine creativity, technical expertise, and passion to deliver timeless images that reflect true emotions. Whether it’s a wedding, a portrait, an event, or a creative project, we bring a personal touch to every shoot.<br><br>
-With years of experience and a commitment to excellence, we don’t just create photographs—we create memories you’ll cherish for a lifetime</p>
-    </div>
-  </div>
-</section>
+    <script>
+      function scrollToBooking() {
+        document.getElementById("booking").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
 
-<!-- Services Section -->
-<section id="services">
-  <h2>Our Services</h2>
-  <div class="services-container">
-    <div class="service-card">
-      <img src="Protriat.jpg" alt="Portrait Icon">
-      <h3>Portrait Photography</h3>
-      <p>Individual, family, and professional headshots that capture personality and style.</p>
-    </div>
-    <div class="service-card">
-      <img src="Wedding.jpg" alt="Wedding Icon">
-      <h3>Wedding Photography</h3>
-      <p>Full coverage of your special day, from candid moments to elegant portraits.</p>
-    </div>
-    <div class="service-card">
-      <img src="Event.jpg" alt="Event Icon">
-      <h3>Event Photography</h3>
-      <p>Birthdays, corporate events, concerts, and more, captured with creativity and precision.</p>
-    </div>
-    <div class="service-card">
-      <img src="Creative.jpg" alt="Creative Icon">
-      <h3>Creative & Lifestyle Shoots</h3>
-      <p>Fashion, product, and lifestyle photography designed to make your vision stand out.</p>
-    </div>
-    <div class="service-card">
-      <img src="PHOTO.jpg" alt="Editing Icon">
-      <h3>Photo Editing & Retouching</h3>
-      <p>Professional post-production that enhances colors and details while keeping photos natural.</p>
-    </div>
-  </div>
-</section>
+      function sendWhatsApp(event) {
+        event.preventDefault();
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
 
+        // 👇 Replace with your WhatsApp number (no +, no spaces, country code first)
+        const whatsappNumber = "2348112608998";
 
-<!-- Testimonials Section -->
-<section id="testimonials">
-  <h2>What Clients Say</h2>
-  <div class="testimonials-container">
-    <div class="testimonial">
-      <p>"Amazing experience! The pictures came out better than I imagined."</p>
-      <strong>- Sarah K.</strong>
-    </div>
-    <div class="testimonial">
-      <p>"Professional and creative! Highly recommended for anyone."</p>
-      <strong>- John D.</strong>
-    </div>
-    <div class="testimonial">
-      <p>"Truly captured the essence of our wedding day. Memories for a lifetime!"</p>
-      <strong>- Maria & James</strong>
-    </div>
-    <div class="testimonial">
-      <p>"They made me feel comfortable during the shoot, and the results were stunning."</p>
-      <strong>- David A.</strong>
-    </div>
-  </div>
-</section>
-<!-- Booking Section -->
-<section id="booking" class="booking">
-  <h2>Book a Session</h2>
-  <form onsubmit="sendWhatsApp(event)">
-    <input type="text" id="name" placeholder="Full Name" required>
-    <input type="email" id="email" placeholder="Email Address" required>
-    <textarea id="message" placeholder="Tell us about your event..." rows="5" required></textarea>
-    <button type="submit">Submit via WhatsApp</button>
-  </form>
-</section>
+        const url = `https://wa.me/${whatsappNumber}?text=Hello,%20my%20name%20is%20${name}.%20My%20email%20is%20${email}.%20Event:%20${message}`;
 
-<script>
-     function scrollToBooking() {
-    document.getElementById("booking").scrollIntoView({
-      behavior: "smooth"
-    });
-  }
-
-  function sendWhatsApp(event) {
-    event.preventDefault();
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
-
-  // 👇 Replace with your WhatsApp number (no +, no spaces, country code first)
-  const whatsappNumber = "2348112608998"; 
-
-  const url = `https://wa.me/${whatsappNumber}?text=Hello,%20my%20name%20is%20${name}.%20My%20email%20is%20${email}.%20Event:%20${message}`;
-
-  window.open(url, "_blank");
-}
-</script>
-
-
-
-</body>
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
 </html>
